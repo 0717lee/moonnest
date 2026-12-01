@@ -1,6 +1,9 @@
 param([string]$OutputDir = "dist")
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
+if (-not [System.IO.Path]::IsPathRooted($OutputDir)) {
+  $OutputDir = Join-Path $root $OutputDir
+}
 $version = (Get-Content (Join-Path $root "VERSION") -Raw).Trim()
 $exe = Join-Path $root "_build/native/release/build/cmd/moonnest/moonnest.exe"
 if (-not (Test-Path $exe)) {
@@ -13,6 +16,14 @@ if (Test-Path $stage) {
 New-Item -ItemType Directory -Force -Path $stage | Out-Null
 Copy-Item $exe (Join-Path $stage "moonnest.exe")
 Copy-Item (Join-Path $root "README.mbt.md") (Join-Path $stage "README.md")
+Copy-Item (Join-Path $root "README.zh-CN.mbt.md") (Join-Path $stage "README.zh-CN.md")
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+$enReadme = Join-Path $stage "README.md"
+$zhReadme = Join-Path $stage "README.zh-CN.md"
+$enText = [System.IO.File]::ReadAllText($enReadme)
+$zhText = [System.IO.File]::ReadAllText($zhReadme)
+[System.IO.File]::WriteAllText($enReadme, $enText.Replace("README.zh-CN.mbt.md", "README.zh-CN.md"), $utf8)
+[System.IO.File]::WriteAllText($zhReadme, $zhText.Replace("README.mbt.md", "README.md"), $utf8)
 Copy-Item (Join-Path $root "CHANGELOG.md") (Join-Path $stage "CHANGELOG.md")
 Copy-Item (Join-Path $root "VERSION") (Join-Path $stage "VERSION")
 Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE")

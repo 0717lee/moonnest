@@ -1,5 +1,7 @@
 # MoonNest
 
+[English](README.md) | [中文](README.zh-CN.md)
+
 MoonNest is a deterministic polygon nesting library and command-line tool for
 MoonBit. It quantizes decimal JSON geometry to an integer grid, generates
 rotation and translation candidates, and verifies placements with exact polygon
@@ -22,6 +24,7 @@ moon add 0717lee/moonnest
 ## Documentation
 
 - [Full guide](README.mbt.md)
+- [中文完整指南](README.zh-CN.mbt.md)
 - [Examples](examples/)
 - [Releases](https://github.com/0717lee/moonnest/releases)
 
