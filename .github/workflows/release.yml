@@ -29,11 +29,8 @@ jobs:
           RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            git diff --exit-code "$RELEASE_TAG" HEAD -- . \
-              ':(exclude).github/workflows/release.yml' \
-              ':(exclude)scripts/package.ps1' \
-              ':(exclude)scripts/package.sh' \
-              ':(exclude)README.md'
+            git diff --exit-code "$RELEASE_TAG" HEAD -- \
+              '*.mbt' '*.mbti' moon.mod moon.pkg examples bench
           else
             test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")"
           fi
@@ -55,7 +52,12 @@ jobs:
         if: matrix.os != 'windows-latest'
         shell: bash
         run: sh scripts/package.sh
+      - name: verify release archive
+        shell: bash
+        run: python scripts/verify_release.py dist --write-sums
       - uses: actions/upload-artifact@v4
         with:
           name: moonnest-${{ matrix.os }}
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
