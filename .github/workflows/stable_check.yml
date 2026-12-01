@@ -28,6 +28,8 @@ jobs:
         run: |
           moon fmt
           git diff --exit-code
+      - name: README parity
+        run: python scripts/check_readme_parity.py
       - name: moon test
         run: moon test --target all
       - name: moon test --release
