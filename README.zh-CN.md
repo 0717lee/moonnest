@@ -23,6 +23,7 @@ moon add 0717lee/moonnest
 - [完整指南](README.zh-CN.mbt.md)
 - [架构设计](docs/architecture.md)
 - [制造场景指南](docs/manufacturing.md)
+- [基准测试](docs/benchmarks.md)
 - [示例](examples/)
 - [发布版本](https://github.com/0717lee/moonnest/releases)
 
