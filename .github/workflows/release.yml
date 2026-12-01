@@ -3,6 +3,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag whose source must match this workflow ref"
+        required: true
+        default: "v0.3.2"
 
 jobs:
   native:
@@ -14,10 +20,29 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Verify release tag
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            git diff --exit-code "$RELEASE_TAG" HEAD -- . \
+              ':(exclude).github/workflows/release.yml' \
+              ':(exclude)scripts/package.ps1' \
+              ':(exclude)scripts/package.sh' \
+              ':(exclude)README.md'
+          else
+            test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")"
+          fi
       - name: Install MoonBit toolchain
         uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
       - name: moon update
         run: moon update
+      - name: moon check
+        run: moon check --target all --deny-warn
       - name: test
         run: moon test --target all --release
       - name: build native release

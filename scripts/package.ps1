@@ -18,6 +18,10 @@ Copy-Item (Join-Path $root "VERSION") (Join-Path $stage "VERSION")
 Copy-Item (Join-Path $root "LICENSE") (Join-Path $stage "LICENSE")
 Copy-Item (Join-Path $root "THIRD_PARTY_NOTICES.txt") (Join-Path $stage "THIRD_PARTY_NOTICES.txt")
 Copy-Item (Join-Path $root "examples") (Join-Path $stage "examples") -Recurse
+& (Join-Path $stage "moonnest.exe") version
+if ($LASTEXITCODE -ne 0) {
+  throw "Packaged CLI version check failed."
+}
 $archive = Join-Path $OutputDir "moonnest-$version-windows-x86_64.zip"
 if (Test-Path $archive) {
   Remove-Item -Force $archive

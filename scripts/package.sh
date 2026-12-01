@@ -8,7 +8,17 @@ if [ ! -f "$EXE" ]; then
   exit 1
 fi
 OUT=${1:-"$ROOT/dist"}
-STAGE="$OUT/moonnest-$VERSION-native"
+case "$(uname -s)" in
+  Linux) PLATFORM=linux ;;
+  Darwin) PLATFORM=macos ;;
+  *) PLATFORM=native ;;
+esac
+case "$(uname -m)" in
+  x86_64|amd64) ARCH=x86_64 ;;
+  arm64|aarch64) ARCH=aarch64 ;;
+  *) ARCH=$(uname -m) ;;
+esac
+STAGE="$OUT/moonnest-$VERSION-$PLATFORM-$ARCH"
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
 cp "$EXE" "$STAGE/moonnest"
@@ -18,7 +28,8 @@ cp "$ROOT/VERSION" "$STAGE/VERSION"
 cp "$ROOT/LICENSE" "$STAGE/LICENSE"
 cp "$ROOT/THIRD_PARTY_NOTICES.txt" "$STAGE/THIRD_PARTY_NOTICES.txt"
 cp -R "$ROOT/examples" "$STAGE/examples"
-ARCHIVE="$OUT/moonnest-$VERSION-native.zip"
+"$STAGE/moonnest" version
+ARCHIVE="$OUT/moonnest-$VERSION-$PLATFORM-$ARCH.zip"
 rm -f "$ARCHIVE"
 (cd "$STAGE" && zip -qr "$ARCHIVE" .)
 echo "$ARCHIVE"
