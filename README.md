@@ -13,6 +13,12 @@ moon run cmd/moonnest -- nfp examples/demo.json --all-regions --workers 4 -o nfp
 moon run cmd/moonnest -- version
 ```
 
+## Install
+
+```sh
+moon add 0717lee/moonnest
+```
+
 ## Documentation
 
 - [Full guide](README.mbt.md)
