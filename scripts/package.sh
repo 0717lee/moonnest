@@ -4,6 +4,9 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 VERSION=$(tr -d '\r\n' < "$ROOT/VERSION")
 EXE="$ROOT/_build/native/release/build/cmd/moonnest/moonnest"
 if [ ! -f "$EXE" ]; then
+  EXE="$EXE.exe"
+fi
+if [ ! -f "$EXE" ]; then
   echo "Native release executable not found. Run moon build cmd/moonnest --target native --release first." >&2
   exit 1
 fi
