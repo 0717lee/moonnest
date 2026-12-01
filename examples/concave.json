@@ -1,0 +1,9 @@
+{
+  "sheet": { "contour": [{ "x": 0, "y": 0 }, { "x": 50, "y": 0 }, { "x": 50, "y": 40 }, { "x": 0, "y": 40 }], "holes": [] },
+  "parts": [
+    { "id": "ell", "quantity": 3, "contours": [[{ "x": 0, "y": 0 }, { "x": 20, "y": 0 }, { "x": 20, "y": 5 }, { "x": 5, "y": 5 }, { "x": 5, "y": 20 }, { "x": 0, "y": 20 }]], "holes": [] }
+  ],
+  "gap": 0.5,
+  "margin": 1,
+  "rotations": { "step_degrees": 90 }
+}

@@ -1,0 +1,11 @@
+{
+  "sheet": { "contour": [{ "x": 0, "y": 0 }, { "x": 40, "y": 0 }, { "x": 40, "y": 40 }, { "x": 0, "y": 40 }], "holes": [] },
+  "parts": [
+    { "id": "frame", "quantity": 1, "contours": [[{ "x": 0, "y": 0 }, { "x": 20, "y": 0 }, { "x": 20, "y": 20 }, { "x": 0, "y": 20 }]], "holes": [[{ "x": 8, "y": 8 }, { "x": 12, "y": 8 }, { "x": 12, "y": 12 }, { "x": 8, "y": 12 }]] },
+    { "id": "insert", "quantity": 1, "contours": [[{ "x": 0, "y": 0 }, { "x": 4, "y": 0 }, { "x": 4, "y": 4 }, { "x": 0, "y": 4 }]], "holes": [] }
+  ],
+  "gap": 0,
+  "margin": 0,
+  "rotations": { "step_degrees": 90 },
+  "suites": [{ "id": "assembly", "outer": 0, "inner": [1] }]
+}

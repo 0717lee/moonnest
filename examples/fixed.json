@@ -1,0 +1,11 @@
+{
+  "sheet": { "contour": [{ "x": 0, "y": 0 }, { "x": 30, "y": 0 }, { "x": 30, "y": 20 }, { "x": 0, "y": 20 }], "holes": [] },
+  "parts": [
+    { "id": "square", "quantity": 3, "contours": [[{ "x": 0, "y": 0 }, { "x": 10, "y": 0 }, { "x": 10, "y": 10 }, { "x": 0, "y": 10 }]], "holes": [] }
+  ],
+  "gap": 0,
+  "margin": 0,
+  "rotations": { "step_degrees": 90 },
+  "fixed": [{ "part": 0, "sheet": 0, "rotation_degrees": 0, "x": 0, "y": 0 }],
+  "preoccupied": [{ "sheet": 0, "contours": [[{ "x": 20, "y": 0 }, { "x": 30, "y": 0 }, { "x": 30, "y": 10 }, { "x": 20, "y": 10 }]] }]
+}

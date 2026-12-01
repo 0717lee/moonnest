@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MoonNest Browser Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>MoonNest</h1>
+        <p>确定性多边形排样 · 浏览器演示</p>
+      </header>
+      <section class="editor">
+        <label for="input">输入 JSON</label>
+        <textarea id="input" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="nest">排样</button>
+          <button id="nfp">完整 NFP</button>
+          <button id="inspect">检查几何</button>
+        </div>
+      </section>
+      <section class="results">
+        <div>
+          <h2>布局</h2>
+          <div id="svg" class="svg"></div>
+        </div>
+        <div>
+          <h2>结果</h2>
+          <pre id="output"></pre>
+        </div>
+      </section>
+    </main>
+    <script src="../../_build/js/debug/build/web/demo/demo.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

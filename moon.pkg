@@ -1,0 +1,14 @@
+import {
+  "BigSaltyMan/moonclip",
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/async",
+  "moonbitlang/core/bench",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/double",
+  "moonbitlang/core/math",
+}
+
+import {
+  "0717lee/moonnest" @nest,
+  "BigSaltyMan/moonclip",
+} for "test"

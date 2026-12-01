@@ -1,0 +1,59 @@
+name: check
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check:
+    name: check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    continue-on-error: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - name: moon version
+        run: moon version --all
+      - name: moon update
+        run: moon update
+      - name: moon check
+        run: moon check --target all --deny-warn
+      - name: format diff
+        run: |
+          moon fmt
+          git diff --exit-code
+      - name: moon test
+        run: moon test --target all
+      - name: moon test --release
+        run: moon test --target all --release
+      - name: build native
+        run: moon build --target native
+      - name: build wasm
+        run: moon build web --target wasm
+      - name: build js demo
+        run: moon build web/demo --target js
+      - name: build native release
+        run: moon build cmd/moonnest --target native --release
+      - name: benchmark smoke
+        shell: bash
+        run: |
+          if [ -f _build/native/release/build/cmd/moonnest/moonnest.exe ]; then
+            BIN=_build/native/release/build/cmd/moonnest/moonnest.exe
+          else
+            BIN=_build/native/release/build/cmd/moonnest/moonnest
+          fi
+          "$BIN" benchmark examples --workers 2 --repeat 1 --check --max-ms 120000 --max-memory-mb 4096 --max-unplaced 10000 -o benchmark.json
+      - name: deterministic performance gate
+        run: python scripts/verify_performance.py
+      - name: NFP parallel benchmark
+        run: python scripts/benchmark_nfp.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ matrix.os }}
+          path: benchmark.json

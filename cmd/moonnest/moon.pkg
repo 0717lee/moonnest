@@ -1,0 +1,22 @@
+import {
+  "0717lee/moonnest" @nest,
+  "BigSaltyMan/moonclip",
+  "moonbitlang/core/bench",
+  "moonbitlang/core/async",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/string",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/x/fs",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"
+
+warnings = "-unused_package"
+
+options(
+  "native-stub": [ "memory.c" ],
+)

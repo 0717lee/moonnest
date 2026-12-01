@@ -1,0 +1,138 @@
+{
+  "sheet": {
+    "contour": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 300,
+        "y": 0
+      },
+      {
+        "x": 300,
+        "y": 220
+      },
+      {
+        "x": 0,
+        "y": 220
+      }
+    ],
+    "holes": []
+  },
+  "parts": [
+    {
+      "id": "panel",
+      "quantity": 30,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 36,
+            "y": 0
+          },
+          {
+            "x": 36,
+            "y": 18
+          },
+          {
+            "x": 0,
+            "y": 18
+          }
+        ]
+      ],
+      "holes": []
+    },
+    {
+      "id": "clip",
+      "quantity": 30,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 10,
+            "y": 0
+          },
+          {
+            "x": 10,
+            "y": 10
+          },
+          {
+            "x": 0,
+            "y": 10
+          }
+        ]
+      ],
+      "holes": []
+    }
+  ],
+  "gap": 0.5,
+  "margin": 1,
+  "rotations": {
+    "step_degrees": 90
+  },
+  "budget": {
+    "max_nodes": 100,
+    "max_backtracks": 0,
+    "beam_width": 1,
+    "workers": 1,
+    "max_milliseconds": 0,
+    "max_candidates": 500000
+  },
+  "sheets": [
+    {
+      "id": "alpha",
+      "quantity": 1,
+      "cost": 1,
+      "contour": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 300,
+          "y": 0
+        },
+        {
+          "x": 300,
+          "y": 220
+        },
+        {
+          "x": 0,
+          "y": 220
+        }
+      ],
+      "holes": []
+    },
+    {
+      "id": "beta",
+      "quantity": 1,
+      "cost": 1.2,
+      "contour": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 260,
+          "y": 0
+        },
+        {
+          "x": 260,
+          "y": 200
+        },
+        {
+          "x": 0,
+          "y": 200
+        }
+      ],
+      "holes": []
+    }
+  ]
+}

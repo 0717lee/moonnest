@@ -1,0 +1,121 @@
+{
+  "sheet": {
+    "contour": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 400,
+        "y": 0
+      },
+      {
+        "x": 400,
+        "y": 300
+      },
+      {
+        "x": 0,
+        "y": 300
+      }
+    ],
+    "holes": []
+  },
+  "parts": [
+    {
+      "id": "bar",
+      "quantity": 20,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 8
+          },
+          {
+            "x": 0,
+            "y": 8
+          }
+        ]
+      ],
+      "holes": []
+    },
+    {
+      "id": "block",
+      "quantity": 20,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 18,
+            "y": 0
+          },
+          {
+            "x": 18,
+            "y": 18
+          },
+          {
+            "x": 0,
+            "y": 18
+          }
+        ]
+      ],
+      "holes": []
+    },
+    {
+      "id": "ell",
+      "quantity": 10,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 24,
+            "y": 0
+          },
+          {
+            "x": 24,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 6
+          },
+          {
+            "x": 6,
+            "y": 24
+          },
+          {
+            "x": 0,
+            "y": 24
+          }
+        ]
+      ],
+      "holes": []
+    }
+  ],
+  "gap": 0.5,
+  "margin": 1,
+  "rotations": {
+    "step_degrees": 90
+  },
+  "budget": {
+    "max_nodes": 100,
+    "max_backtracks": 0,
+    "beam_width": 1,
+    "workers": 1,
+    "max_milliseconds": 0,
+    "max_candidates": 500000
+  }
+}

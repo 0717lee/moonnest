@@ -1,0 +1,49 @@
+{
+  "sheet": {
+    "contour": [{ "x": 0, "y": 0 }, { "x": 160, "y": 0 }, { "x": 160, "y": 100 }, { "x": 0, "y": 100 }],
+    "holes": []
+  },
+  "parts": [
+    {
+      "id": "plate",
+      "quantity": 6,
+      "contours": [[{ "x": 0, "y": 0 }, { "x": 30, "y": 0 }, { "x": 30, "y": 18 }, { "x": 0, "y": 18 }]],
+      "holes": [],
+      "rules": { "grain_degrees": 0, "grain_tolerance_degrees": 0, "rotation_setup_cost": 2, "edge_clearance": 1 }
+    },
+    {
+      "id": "bracket",
+      "quantity": 6,
+      "contours": [[{ "x": 0, "y": 0 }, { "x": 18, "y": 0 }, { "x": 18, "y": 8 }, { "x": 8, "y": 8 }, { "x": 8, "y": 22 }, { "x": 0, "y": 22 }]],
+      "holes": [],
+      "rules": { "grain_degrees": 90, "grain_tolerance_degrees": 0, "rotation_setup_cost": 3, "edge_clearance": 1 }
+    }
+  ],
+  "gap": 0.75,
+  "margin": 1,
+  "rotations": { "step_degrees": 90 },
+  "budget": { "max_nodes": 500, "max_backtracks": 2, "beam_width": 2, "workers": 1, "max_milliseconds": 10000 },
+  "machine": { "id": "laser-1", "max_width": 200, "max_height": 120 },
+  "cutting": {
+    "rapid_weight": 1,
+    "cut_weight": 0.1,
+    "pierce_weight": 1,
+    "pierce_cost": 1,
+    "safe_height": 5,
+    "lead_in": 2,
+    "lead_out": 2
+  },
+  "production": {
+    "machines": [
+      { "id": "laser-1", "available_minute": 0 },
+      { "id": "laser-2", "available_minute": 30 }
+    ],
+    "jobs": [
+      { "id": "urgent-plates", "part": 0, "quantity": 6, "due_minute": 240, "priority": 10, "setup_group": "steel", "duration_minutes": 90, "setup_minutes": 15 },
+      { "id": "brackets", "part": 1, "quantity": 6, "due_minute": 360, "priority": 5, "setup_group": "steel", "duration_minutes": 120, "setup_minutes": 10 },
+      { "id": "late-plates", "part": 0, "quantity": 6, "due_minute": 180, "priority": 1, "setup_group": "steel", "duration_minutes": 90, "setup_minutes": 15 }
+    ],
+    "due_weight": 2,
+    "setup_weight": 1
+  }
+}

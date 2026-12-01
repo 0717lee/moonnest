@@ -1,0 +1,5 @@
+import {
+  "0717lee/moonnest/web",
+}
+
+pkgtype(kind: "executable")

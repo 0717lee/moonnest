@@ -1,0 +1,11 @@
+{
+  "sheet": { "contour": [{ "x": 0, "y": 0 }, { "x": 50, "y": 0 }, { "x": 50, "y": 30 }, { "x": 0, "y": 30 }], "holes": [[{ "x": 20, "y": 10 }, { "x": 30, "y": 10 }, { "x": 30, "y": 20 }, { "x": 20, "y": 20 }]] },
+  "parts": [
+    { "id": "plate", "quantity": 2, "contours": [[{ "x": 0, "y": 0 }, { "x": 12, "y": 0 }, { "x": 12, "y": 8 }, { "x": 0, "y": 8 }]], "holes": [] }
+  ],
+  "gap": 1,
+  "margin": { "top": 2, "right": 1, "bottom": 3, "left": 4 },
+  "hole_clearance": 1,
+  "join": "bevel",
+  "rotations": { "step_degrees": 90 }
+}

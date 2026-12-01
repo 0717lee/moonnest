@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "0717lee/moonnest/web/demo"
+
+// Values
+pub fn inspect(String) -> String raise
+
+pub fn nest(String) -> String raise
+
+pub fn nfp(String) -> String raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,36 @@
+name: release
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  native:
+    name: native (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - name: moon update
+        run: moon update
+      - name: test
+        run: moon test --target all --release
+      - name: build native release
+        run: moon build cmd/moonnest --target native --release
+      - name: package windows
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: ./scripts/package.ps1
+      - name: package unix
+        if: matrix.os != 'windows-latest'
+        shell: bash
+        run: sh scripts/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moonnest-${{ matrix.os }}
+          path: dist/*.zip

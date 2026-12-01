@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "0717lee/moonnest/web"
+
+import {
+  "0717lee/moonnest",
+}
+
+// Values
+pub fn inspect_json(String) -> String raise @moonnest.NestError
+
+pub fn nest_json(String) -> String raise @moonnest.NestError
+
+pub fn nfp_regions_json(String) -> String raise @moonnest.NestError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,609 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "0717lee/moonnest"
+
+import {
+  "BigSaltyMan/moonclip",
+  "moonbitlang/core/bench",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn contact(Array[@moonclip.Point64], Array[Array[@moonclip.Point64]], precision? : Precision) -> Result[Contact, @moonclip.ClipError]
+
+pub fn diagnose_geometry(Problem) -> Array[GeometryDiagnostic] raise NestError
+
+pub fn inspect_problem(Problem) -> @json.Json raise NestError
+
+pub fn nest(Problem, stats? : Array[Stats]) -> Layout raise NestError
+
+pub fn nest_with_transforms(Problem, stats? : Array[Stats]) -> NestingResult raise NestError
+
+pub async fn nest_with_transforms_async(Problem, stats? : Array[Stats]) -> NestingResult raise NestError
+
+pub fn no_fit_orientations(Problem, Int32) -> Array[(Int32, Bool)] raise NestError
+
+pub fn no_fit_polygons(Problem) -> Array[NoFitPolygon] raise NestError
+
+pub fn no_fit_region_for(Problem, Int32, Int32, Int32, Int32, moving_mirrored? : Bool, stationary_mirrored? : Bool) -> NoFitRegion? raise NestError
+
+pub fn no_fit_regions(Problem) -> Array[NoFitRegion] raise NestError
+
+pub fn plan_cutting(Problem, NestingResult) -> CuttingPlan raise NestError
+
+pub fn schedule_production(ProductionConfig) -> SchedulePlan raise NestError
+
+pub fn validate_layout(Problem, NestingResult) -> ValidationReport raise NestError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror NestError {
+  PlacementFailed(String)
+  JsonError(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CandidateScoring {
+  Distance
+  BoundsArea
+  Utilization
+  FutureSpace
+  Composite
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CandidateSource {
+  SheetCorner
+  VertexContact
+  NfpEdge
+  HoleInterior
+  FixedPoint
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CompressionReport {
+  before_width : Double
+  before_height : Double
+  after_width : Double
+  after_height : Double
+  iterations : Int32
+}
+pub fn CompressionReport::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Contact {
+  Clear
+  Touch
+  Overlap
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CuttingConfig {
+  rapid_weight : Double
+  cut_weight : Double
+  pierce_weight : Double
+  pierce_cost : Double
+  safe_height : Double
+  lead_in : Double
+  lead_out : Double
+}
+pub fn CuttingConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CuttingMove {
+  kind : CuttingMoveKind
+  contour_index : Int32
+  instance_id : Int32
+  from_x : Double
+  from_y : Double
+  to_x : Double
+  to_y : Double
+  safe_height : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CuttingMoveKind {
+  Rapid
+  Pierce
+  LeadIn
+  Cut
+  LeadOut
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CuttingPlan {
+  moves : Array[CuttingMove]
+  rapid_distance : Double
+  cut_distance : Double
+  pierces : Int32
+  cost : Double
+}
+pub fn CuttingPlan::to_json(Self, precision? : Precision) -> @json.Json raise NestError
+pub fn CuttingPlan::to_svg(Self, precision? : Precision) -> String raise NestError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FixedPlacement {
+  part : Int32
+  sheet : Int32
+  rotation_degrees : Int32
+  mirrored : Bool
+  translation_x : Int64
+  translation_y : Int64
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GapJoin {
+  Round
+  Bevel
+  Miter
+  Square
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GeometryDiagnostic {
+  subject : String
+  ring : String
+  contour_index : Int32
+  issue : GeometryIssue
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GeometryIssue {
+  CoordinateRange
+  DuplicatePoint
+  ZeroArea
+  SelfIntersection
+  HoleOutside
+  HoleIntersection
+  IslandOverlap
+  QuantizedCollapse
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Gravity {
+  LeftBottom
+  RightBottom
+  LeftTop
+  RightTop
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Instance {
+  instance_id : Int32
+  part : Int32
+  part_instance_index : Int32
+  sheet : Int32
+  rotation_degrees : Int32
+  mirrored : Bool
+  translation_x : Int64
+  translation_y : Int64
+  source_anchor_x : Int64
+  source_anchor_y : Int64
+  final_anchor_x : Int64
+  final_anchor_y : Int64
+  contour_indices : Array[Int32]
+  hole_indices : Array[Int32]
+  origin : PlacementOrigin
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Layout {
+  width : Double
+  height : Double
+  area2 : Int64
+  quality_cost : Int64
+  contours : Array[Array[@moonclip.Point64]]
+  placements : Array[Placement]
+  instances : Array[Instance]
+  sheets : Array[SheetLayout]
+  unplaced : Array[Int32]
+  unplaced_details : Array[UnplacedInstance]
+  report : MaterialReport
+  compression : CompressionReport
+  winning_strategy : Int32
+  strategy_summaries : Array[StrategySummary]
+  budget : SearchBudget
+  nodes : Int32
+  backtracks : Int32
+  budget_exhausted : Bool
+  suites : Array[SuiteLayout]
+  iterations : Int32
+  trials : Int32
+  cache_hits : Int32
+  precision : Precision
+}
+pub fn Layout::to_json(Self, precision? : Precision) -> @json.Json raise NestError
+pub fn Layout::to_svg(Self, precision? : Precision) -> String raise NestError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MachineSpec {
+  id : String
+  max_width : Double
+  max_height : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MaterialReport {
+  width : Double
+  height : Double
+  hole_area2 : Int64
+  gap_area2 : Int64
+  unused_area2 : Int64
+  part_totals : Array[PartTotal]
+}
+pub fn MaterialReport::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NestingResult {
+  layout : Layout
+  transforms : Array[PlacementTransform]
+}
+pub fn NestingResult::to_debug_svg(Self, precision? : Precision) -> String raise NestError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NoFitPolygon {
+  moving : Int32
+  stationary : Int32
+  moving_degrees : Int32
+  stationary_degrees : Int32
+  moving_mirrored : Bool
+  stationary_mirrored : Bool
+  contour : Array[@moonclip.Point64]
+  precision : Precision
+}
+pub fn NoFitPolygon::to_json(Self, precision? : Precision) -> @json.Json raise NestError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NoFitRegion {
+  moving : Int32
+  stationary : Int32
+  moving_degrees : Int32
+  stationary_degrees : Int32
+  moving_mirrored : Bool
+  stationary_mirrored : Bool
+  contours : Array[Array[@moonclip.Point64]]
+  exact_contours : Array[Array[(Double, Double)]]
+  precision : Precision
+}
+pub fn NoFitRegion::contains(Self, @moonclip.Point64) -> Bool
+pub fn NoFitRegion::to_json(Self, precision? : Precision) -> @json.Json raise NestError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PairGap {
+  first : Int32
+  second : Int32
+  gap : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Part {
+  id : String
+  quantity : Int32
+  contours : Array[Array[@moonclip.Point64]]
+  holes : Array[Array[@moonclip.Point64]]
+  gap : Double?
+  rules : PartRules
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PartOrder {
+  Area
+  LongestSide
+  Perimeter
+  BoundsArea
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PartRules {
+  rotations : Array[Int32]?
+  mirror : Bool
+  priority : Int32
+  sheets : Array[Int32]?
+  min_quantity : Int32
+  group : String?
+  label : String?
+  metadata : Array[(String, String)]
+  grain_degrees : Int32?
+  grain_tolerance_degrees : Int32
+  rotation_setup_cost : Double
+  edge_clearance : Double
+}
+pub fn PartRules::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PartTotal {
+  part : Int32
+  count : Int32
+  area2 : Int64
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Placement {
+  instance_id : Int32
+  sheet : Int32
+  part : Int32
+  contour_index : Int32
+  rotation_degrees : Int32
+  mirrored : Bool
+  source_x : Double
+  source_y : Double
+  origin : PlacementOrigin
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PlacementOrigin {
+  Fixed
+  Searched
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PlacementTransform {
+  instance_id : Int32
+  part : Int32
+  rotation_degrees : Int32
+  mirrored : Bool
+  source_anchor_x : Int64
+  source_anchor_y : Int64
+  rotated_anchor_x : Int64
+  rotated_anchor_y : Int64
+  translation_x : Int64
+  translation_y : Int64
+  output_origin_x : Int64
+  output_origin_y : Int64
+  origin : PlacementOrigin
+}
+pub fn PlacementTransform::to_output(Self, @moonclip.Point64) -> @moonclip.Point64
+pub fn PlacementTransform::to_sheet(Self, @moonclip.Point64) -> @moonclip.Point64
+pub fn PlacementTransform::to_source(Self, @moonclip.Point64) -> @moonclip.Point64
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Precision {
+  digits : Int32?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PreoccupiedRegion {
+  sheet : Int32
+  contours : Array[Array[@moonclip.Point64]]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Problem {
+  sheet : Stock
+  sheets : Array[SheetSpec]?
+  parts : Array[Part]
+  gap : Double
+  margin : Double
+  sheet_margin : SheetMargin?
+  pair_gaps : Array[PairGap]
+  hole_clearance : Double
+  join : GapJoin
+  fixed : Array[FixedPlacement]
+  preoccupied : Array[PreoccupiedRegion]
+  quality_regions : Array[QualityRegion]
+  strategies : Array[SearchStrategy]?
+  budget : SearchBudget
+  suites : Array[SuiteSpec]
+  precision : Precision?
+  rotations : RotationPolicy
+  machine : MachineSpec?
+  cutting : CuttingConfig?
+  production : ProductionConfig?
+}
+pub fn Problem::from_json(@json.Json, precision? : Precision) -> Self raise NestError
+pub fn Problem::validate(Array[Part], Double, Double, precision~ : Precision) -> Unit raise NestError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProductionConfig {
+  machines : Array[ProductionMachine]
+  jobs : Array[ProductionJob]
+  due_weight : Double
+  setup_weight : Double
+}
+pub fn ProductionConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProductionJob {
+  id : String
+  part : Int32
+  quantity : Int32
+  due_minute : Int32
+  priority : Int32
+  setup_group : String
+  duration_minutes : Int32
+  setup_minutes : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProductionMachine {
+  id : String
+  available_minute : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum QualityKind {
+  Forbidden
+  PartRestricted
+  HighValue
+  Defect
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct QualityRegion {
+  sheet : Int32
+  kind : QualityKind
+  contours : Array[Array[@moonclip.Point64]]
+  parts : Array[Int32]
+  weight : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RotationPolicy {
+  step_degrees : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SchedulePlan {
+  entries : Array[ScheduledJob]
+  total_setup_minutes : Int32
+  total_tardiness_minutes : Int32
+  cost : Double
+}
+pub fn SchedulePlan::to_csv(Self) -> String
+pub fn SchedulePlan::to_json(Self) -> @json.Json
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ScheduledJob {
+  job_id : String
+  machine_id : String
+  start_minute : Int32
+  end_minute : Int32
+  setup_minutes : Int32
+  tardiness_minutes : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SearchBudget {
+  max_nodes : Int32
+  max_backtracks : Int32
+  beam_width : Int32
+  workers : Int32
+  max_milliseconds : Int64
+  max_candidates : Int32
+}
+pub fn SearchBudget::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SearchStrategy {
+  order : PartOrder
+  gravity : Gravity
+  scoring : CandidateScoring
+}
+pub fn SearchStrategy::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SheetLayout {
+  sheet : Int32
+  sheet_id : String
+  instance_ids : Array[Int32]
+  contour_indices : Array[Int32]
+  width : Double
+  height : Double
+  material_area2 : Int64
+  used_area2 : Int64
+  hole_area2 : Int64
+  gap_area2 : Int64
+  unused_area2 : Int64
+  utilization : Double
+  unused : Array[Array[@moonclip.Point64]]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SheetMargin {
+  top : Double
+  right : Double
+  bottom : Double
+  left : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SheetSpec {
+  id : String
+  stock : Stock
+  quantity : Int32
+  cost : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct Stats {
+  mut iterations : Int32
+  mut placements : Int32
+  mut rejected : Int32
+  mut nfps : Int32
+  mut candidates : Int32
+  mut nodes : Int32
+  mut backtracks : Int32
+  mut budget_exhausted : Bool
+  mut elapsed_ms : Double
+  mut cache_hits : Int32
+  mut started_at : @bench.Timestamp
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Stock {
+  contour : Array[@moonclip.Point64]
+  holes : Array[Array[@moonclip.Point64]]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StrategySummary {
+  sheet : Int32
+  strategy_index : Int32
+  placed : Int32
+  unplaced : Int32
+  area2 : Int64
+  width : Double
+  height : Double
+  quality_cost : Int64
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SuiteLayout {
+  suite_id : String
+  outer_instance : Int32
+  inner_instances : Array[Int32]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SuiteSpec {
+  id : String
+  outer : Int32
+  inner : Array[Int32]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UnplacedInstance {
+  part : Int32
+  part_instance_index : Int32
+  reason : UnplacedReason
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UnplacedReason {
+  TooLarge
+  NoAllowedRotation
+  NoAllowedSheet
+  FixedConflict
+  BudgetExhausted
+  InvalidGeometry
+  Occupied
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidationIssue {
+  severity : ValidationSeverity
+  code : String
+  message : String
+  instance_id : Int32?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidationReport {
+  issues : Array[ValidationIssue]
+  checked_instances : Int32
+  checked_pairs : Int32
+}
+pub fn ValidationReport::has_errors(Self) -> Bool
+pub fn ValidationReport::to_json(Self) -> @json.Json
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ValidationSeverity {
+  Error
+  Warning
+}
+
+// Type aliases
+
+// Traits

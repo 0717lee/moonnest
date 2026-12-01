@@ -1,0 +1,15 @@
+{
+  "sheet": { "contour": [{ "x": 0, "y": 0 }, { "x": 30, "y": 0 }, { "x": 30, "y": 20 }, { "x": 0, "y": 20 }], "holes": [] },
+  "parts": [
+    { "id": "square", "quantity": 2, "contours": [[{ "x": 0, "y": 0 }, { "x": 10, "y": 0 }, { "x": 10, "y": 10 }, { "x": 0, "y": 10 }]], "holes": [] },
+    { "id": "bar", "quantity": 1, "contours": [[{ "x": 0, "y": 0 }, { "x": 5, "y": 0 }, { "x": 5, "y": 15 }, { "x": 0, "y": 15 }]], "holes": [] }
+  ],
+  "gap": 0,
+  "margin": 0,
+  "rotations": { "step_degrees": 90 },
+  "strategies": [
+    { "order": "area", "gravity": "left_bottom", "scoring": "distance" },
+    { "order": "longest_side", "gravity": "right_bottom", "scoring": "composite" }
+  ],
+  "budget": { "max_nodes": 1000, "max_backtracks": 4, "beam_width": 2 }
+}

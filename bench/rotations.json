@@ -1,0 +1,84 @@
+{
+  "sheet": {
+    "contour": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 360,
+        "y": 0
+      },
+      {
+        "x": 360,
+        "y": 260
+      },
+      {
+        "x": 0,
+        "y": 260
+      }
+    ],
+    "holes": []
+  },
+  "parts": [
+    {
+      "id": "wedge",
+      "quantity": 10,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 28,
+            "y": 4
+          },
+          {
+            "x": 8,
+            "y": 22
+          }
+        ]
+      ],
+      "holes": []
+    },
+    {
+      "id": "plate",
+      "quantity": 20,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 22,
+            "y": 0
+          },
+          {
+            "x": 22,
+            "y": 14
+          },
+          {
+            "x": 0,
+            "y": 14
+          }
+        ]
+      ],
+      "holes": []
+    }
+  ],
+  "gap": 0.5,
+  "margin": 1,
+  "rotations": {
+    "step_degrees": 45
+  },
+  "budget": {
+    "max_nodes": 100,
+    "max_backtracks": 0,
+    "beam_width": 1,
+    "workers": 1,
+    "max_milliseconds": 0,
+    "max_candidates": 500000
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "sheet": {
+    "contour": [
+      {
+        "x": 0,
+        "y": 0
+      },
+      {
+        "x": 200,
+        "y": 0
+      },
+      {
+        "x": 200,
+        "y": 150
+      },
+      {
+        "x": 0,
+        "y": 150
+      }
+    ],
+    "holes": []
+  },
+  "parts": [
+    {
+      "id": "small",
+      "quantity": 6,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 20,
+            "y": 0
+          },
+          {
+            "x": 20,
+            "y": 10
+          },
+          {
+            "x": 0,
+            "y": 10
+          }
+        ]
+      ],
+      "holes": []
+    },
+    {
+      "id": "large",
+      "quantity": 4,
+      "contours": [
+        [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 0
+          },
+          {
+            "x": 30,
+            "y": 15
+          },
+          {
+            "x": 0,
+            "y": 15
+          }
+        ]
+      ],
+      "holes": []
+    }
+  ],
+  "gap": 0.5,
+  "margin": 1,
+  "rotations": {
+    "step_degrees": 90
+  },
+  "budget": {
+    "max_nodes": 100,
+    "max_backtracks": 0,
+    "beam_width": 1,
+    "workers": 1,
+    "max_milliseconds": 0,
+    "max_candidates": 500000
+  }
+}
