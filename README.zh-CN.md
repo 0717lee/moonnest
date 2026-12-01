@@ -21,6 +21,7 @@ moon add 0717lee/moonnest
 ## 文档
 
 - [完整指南](README.zh-CN.mbt.md)
+- [架构设计](docs/architecture.md)
 - [示例](examples/)
 - [发布版本](https://github.com/0717lee/moonnest/releases)
 
