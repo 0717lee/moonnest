@@ -115,7 +115,7 @@ pub fn validate_layout(
         instance_id: Some(instance.instance_id),
       })
     }
-    total_area2 += material_area2(material)
+    total_area2 = checked_add(total_area2, material_area2(material))
     placed.push((instance, material))
   }
   for i in 0..<placed.length() {

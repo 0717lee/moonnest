@@ -295,7 +295,7 @@ fn nest_suites(
           }
           let outer = result[outer_index]
           let holes = outer.orientation.material
-            .filter(fn(path) { exact_area2(path) < 0L })
+            .filter(fn(path) raise NestError { exact_area2(path) < 0L })
             .map(fn(path) { translate_paths([path], outer.x, outer.y)[0] })
           for hole in holes {
             for point in hole {
@@ -335,7 +335,7 @@ fn nest_suites(
 fn capture_suite_offsets(
   placed : Array[Candidate],
   engine : Engine,
-) -> Array[(Int32, Int32, Int64, Int64)] {
+) -> Array[(Int32, Int32, Int64, Int64)] raise NestError {
   let offsets : Array[(Int32, Int32, Int64, Int64)] = []
   for suite in engine.suites {
     for inner_index in 0..<placed.length() {
@@ -352,7 +352,7 @@ fn capture_suite_offsets(
         }
         let outer = placed[outer_index]
         let holes = outer.orientation.material
-          .filter(fn(path) { exact_area2(path) < 0L })
+          .filter(fn(path) raise NestError { exact_area2(path) < 0L })
           .map(fn(path) { translate_paths([path], outer.x, outer.y)[0] })
         if !holes.is_empty() &&
           paths_are_orthogonal(holes) &&
@@ -1014,7 +1014,7 @@ fn Engine::run(
     }
     return (empty_layout(parts, self.config.digits), [])
   }
-  let orientations = parts.mapi(fn(index, part) {
+  let orientations = parts.mapi(fn(index, part) raise NestError {
     self.orientations(part, index)
   })
   let mut remaining : Array[Int32] = []
@@ -1390,7 +1390,7 @@ fn Engine::orientations(
   self : Engine,
   part : Part,
   index : Int32,
-) -> Array[OrientedPart] {
+) -> Array[OrientedPart] raise NestError {
   orient_part(part, index, self.rotations)
 }
 
@@ -1400,7 +1400,7 @@ fn oriented_part_at(
   index : Int32,
   degrees : Int32,
   mirrored : Bool,
-) -> OrientedPart {
+) -> OrientedPart raise NestError {
   let source = paths_bounds(part.contours)
   let source_x = source.0
   let source_y = source.1
@@ -1442,7 +1442,7 @@ fn orient_part(
   part : Part,
   index : Int32,
   rotations : Array[Int32],
-) -> Array[OrientedPart] {
+) -> Array[OrientedPart] raise NestError {
   let allowed = match part.rules.rotations {
     Some(value) => value
     None => rotations
@@ -2539,10 +2539,10 @@ fn no_fit_region_paths(
 }
 
 ///|
-fn checked_add(a : Int64, b : Int64) -> Int64 {
+fn checked_add(a : Int64, b : Int64) -> Int64 raise NestError {
   let result = a + b
   if (b > 0L && result < a) || (b < 0L && result > a) {
-    abort("layout area exceeds Int64")
+    raise JsonError("layout area exceeds Int64")
   }
   result
 }

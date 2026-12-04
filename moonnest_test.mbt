@@ -360,6 +360,59 @@ test "sheet inventory reports placed and unplaced instances" {
 }
 
 ///|
+test "multi-sheet area overflow returns an error" {
+  let stock : @nest.Stock = {
+    contour: path_rect(
+      -1_000_000_000L, -1_000_000_000L, 2_000_000_000L, 2_000_000_000L,
+    ),
+    holes: [],
+  }
+  let part : @nest.Part = {
+    id: "full-sheet",
+    quantity: 2,
+    contours: [stock.contour],
+    holes: [],
+    gap: None,
+    rules: @nest.PartRules::default(),
+  }
+  let problem = inventory_problem(
+    [
+      { id: "first", stock, quantity: 1, cost: 1.0, },
+      { id: "second", stock, quantity: 1, cost: 1.0, },
+    ],
+    [part],
+  )
+  let problem = with_fixed(
+    problem,
+    [
+      {
+        part: 0,
+        sheet: 0,
+        rotation_degrees: 0,
+        mirrored: false,
+        translation_x: -1_000_000_000L,
+        translation_y: -1_000_000_000L,
+      },
+      {
+        part: 0,
+        sheet: 1,
+        rotation_degrees: 0,
+        mirrored: false,
+        translation_x: -1_000_000_000L,
+        translation_y: -1_000_000_000L,
+      },
+    ],
+    [],
+  )
+  let mut overflow = ""
+  ignore(@nest.nest(problem)) catch {
+    @nest.JsonError(message) => overflow = message
+    @nest.PlacementFailed(_) => ()
+  }
+  assert_eq(overflow, "layout area exceeds Int64")
+}
+
+///|
 test "different sheet sizes keep placement and collision state isolated" {
   let part : @nest.Part = {
     id: "square",

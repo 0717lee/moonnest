@@ -1061,7 +1061,7 @@ async fn nest_impl(
     for _ in 0..<spec.quantity {
       let fixed_candidates = normalized.fixed
         .filter(fn(fixed) { fixed.sheet == physical_sheet })
-        .map(fn(fixed) {
+        .map(fn(fixed) raise NestError {
           {
             orientation: oriented_part_at(
               normalized.parts[fixed.part],
@@ -1335,7 +1335,7 @@ fn nest_impl_sync(
     for _ in 0..<spec.quantity {
       let fixed_candidates = normalized.fixed
         .filter(fn(fixed) { fixed.sheet == physical_sheet })
-        .map(fn(fixed) {
+        .map(fn(fixed) raise NestError {
           {
             orientation: oriented_part_at(
               normalized.parts[fixed.part],
@@ -1525,7 +1525,7 @@ fn unplaced_reason(
   problem : Problem,
   runs : Array[SheetRun],
   part_index : Int32,
-) -> UnplacedReason {
+) -> UnplacedReason raise NestError {
   let part = problem.parts[part_index]
   let allowed_sheets = match part.rules.sheets {
     Some(sheets) => sheets
@@ -2058,8 +2058,12 @@ fn subtract_material_region(
   material : @moonclip.Paths64,
   config : GeometryConfig,
 ) -> @moonclip.Paths64 raise NestError {
-  let outers = material.filter(fn(path) { exact_area2(path) > 0L })
-  let holes = material.filter(fn(path) { exact_area2(path) < 0L })
+  let outers = material.filter(fn(path) raise NestError {
+    exact_area2(path) > 0L
+  })
+  let holes = material.filter(fn(path) raise NestError {
+    exact_area2(path) < 0L
+  })
   let mut unused = region
   if !outers.is_empty() {
     unused = match
@@ -2237,11 +2241,12 @@ fn combine_sheet_runs(
         material_groups.push(material)
       }
     }
-    material_groups.sort_by(fn(a, b) {
-      let a_area = material_area2(a)
-      let b_area = material_area2(b)
-      if a_area != b_area {
-        if a_area > b_area {
+    let measured_groups = material_groups.map(fn(group) raise NestError {
+      (group, material_area2(group))
+    })
+    measured_groups.sort_by(fn(a, b) {
+      if a.1 != b.1 {
+        if a.1 > b.1 {
           -1
         } else {
           1
@@ -2250,7 +2255,7 @@ fn combine_sheet_runs(
         0
       }
     })
-    let all_materials = material_groups
+    let all_materials = measured_groups.map(fn(group) { group.0 })
     for region in problem.preoccupied {
       if region.sheet == sheet_index {
         let shifted = region.contours.map(fn(path) {
@@ -2485,7 +2490,7 @@ pub fn no_fit_polygons(
   if rotations.is_empty() {
     raise PlacementFailed("rotations.step_degrees must be zero or divide 90")
   }
-  let oriented = normalized.parts.mapi(fn(index, part) {
+  let oriented = normalized.parts.mapi(fn(index, part) raise NestError {
     orient_part(part, index, rotations)
   })
   let result : Array[NoFitPolygon] = []
@@ -2533,7 +2538,7 @@ pub fn no_fit_regions(problem : Problem) -> Array[NoFitRegion] raise NestError {
   if rotations.is_empty() {
     raise PlacementFailed("rotations.step_degrees must be zero or divide 90")
   }
-  let oriented = normalized.parts.mapi(fn(index, part) {
+  let oriented = normalized.parts.mapi(fn(index, part) raise NestError {
     orient_part(part, index, rotations)
   })
   let result : Array[NoFitRegion] = []

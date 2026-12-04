@@ -542,6 +542,60 @@ test "offset rounding and area accumulation" {
 }
 
 ///|
+test "checked area addition rejects overflow" {
+  let mut positive = ""
+  ignore(checked_add(8_000_000_000_000_000_000L, 8_000_000_000_000_000_000L)) catch {
+    JsonError(message) => positive = message
+    PlacementFailed(_) => ()
+  }
+  assert_eq(positive, "layout area exceeds Int64")
+  let mut negative = ""
+  ignore(checked_add(-8_000_000_000_000_000_000L, -8_000_000_000_000_000_000L)) catch {
+    JsonError(message) => negative = message
+    PlacementFailed(_) => ()
+  }
+  assert_eq(negative, "layout area exceeds Int64")
+}
+
+///|
+test "polygon and combined areas reject overflow" {
+  let square = rectangle(
+    -1_000_000_000L, -1_000_000_000L, 2_000_000_000L, 2_000_000_000L,
+  )
+  let repeated = square.copy()
+  for point in square {
+    repeated.push(point)
+  }
+  let mut polygon = ""
+  ignore(exact_area2(repeated)) catch {
+    JsonError(message) => polygon = message
+    PlacementFailed(_) => ()
+  }
+  assert_eq(polygon, "polygon area exceeds Int64")
+  let mut combined = ""
+  ignore(material_area2([square, square])) catch {
+    JsonError(message) => combined = message
+    PlacementFailed(_) => ()
+  }
+  assert_eq(combined, "combined polygon area exceeds Int64")
+}
+
+///|
+test "double area falls back beyond the exact Int64 range" {
+  let square = rectangle(
+    -1_000_000_000L, -1_000_000_000L, 2_000_000_000L, 2_000_000_000L,
+  )
+  let repeated = square.copy()
+  for point in square {
+    repeated.push(point)
+  }
+  let path = repeated.map(fn(point) {
+    (point.x.to_double(), point.y.to_double())
+  })
+  assert_eq(double_area2(path), 16_000_000_000_000_000_000.0)
+}
+
+///|
 test "sheet inset preserves geometry resource errors" {
   let config = {
     ..geometry_config(Some({ digits: Some(3), })),
@@ -870,8 +924,14 @@ test "convex union normalization preserves holes and disconnected islands" {
   ])
   assert_eq(frame.length(), 2)
   assert_eq(material_area2(frame), 128L)
-  assert_eq(frame.filter(fn(path) { exact_area2(path) > 0L }).length(), 1)
-  assert_eq(frame.filter(fn(path) { exact_area2(path) < 0L }).length(), 1)
+  assert_eq(
+    frame.filter(fn(path) raise NestError { exact_area2(path) > 0L }).length(),
+    1,
+  )
+  assert_eq(
+    frame.filter(fn(path) raise NestError { exact_area2(path) < 0L }).length(),
+    1,
+  )
   assert_eq(
     region_location(frame, @moonclip.Point64::new(5L, 5L)),
     @moonclip.Outside,

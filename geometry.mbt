@@ -1603,7 +1603,7 @@ fn normalize_stock(
 }
 
 ///|
-fn exact_area2(path : @moonclip.Path64) -> Int64 {
+fn exact_area2(path : @moonclip.Path64) -> Int64 raise NestError {
   if path.length() < 3 {
     return 0L
   }
@@ -1620,20 +1620,20 @@ fn exact_area2(path : @moonclip.Path64) -> Int64 {
   let sign = sum.compare_int(0)
   let magnitude = sum.abs()
   if magnitude.compare_int64(9223372036854775807L) > 0 {
-    abort("polygon area exceeds Int64")
+    raise JsonError("polygon area exceeds Int64")
   }
   let value = if sign < 0 { magnitude.neg() } else { magnitude }
   value.to_int64()
 }
 
 ///|
-fn material_area2(paths : @moonclip.Paths64) -> Int64 {
+fn material_area2(paths : @moonclip.Paths64) -> Int64 raise NestError {
   let mut sum = 0L
   for path in paths {
     let area = exact_area2(path)
     let next = sum + area
     if (area > 0L && next < sum) || (area < 0L && next > sum) {
-      abort("combined polygon area exceeds Int64")
+      raise JsonError("combined polygon area exceeds Int64")
     }
     sum = next
   }
@@ -2076,11 +2076,10 @@ fn double_area2(path : DoublePath) -> Double {
   if exact {
     let sign = exact_sum.compare_int(0)
     let magnitude = exact_sum.abs()
-    if magnitude.compare_int64(9223372036854775807L) > 0 {
-      abort("polygon area exceeds Int64")
+    if magnitude.compare_int64(9223372036854775807L) <= 0 {
+      let value = if sign < 0 { magnitude.neg() } else { magnitude }
+      return value.to_int64().to_double()
     }
-    let value = if sign < 0 { magnitude.neg() } else { magnitude }
-    return value.to_int64().to_double()
   }
   previous = path[path.length() - 1]
   for current in path {
@@ -2277,9 +2276,12 @@ fn normalize_double_convex_union_data(
     }
     segment_index += 1
   }
-  contours.sort_by(fn(first, second) {
-    let first_area = exact_area2(first)
-    let second_area = exact_area2(second)
+  let measured_contours = contours.map(fn(path) raise NestError {
+    (path, exact_area2(path))
+  })
+  measured_contours.sort_by(fn(first, second) {
+    let (first_path, first_area) = first
+    let (second_path, second_area) = second
     if (first_area > 0L) != (second_area > 0L) {
       if first_area > 0L {
         -1
@@ -2288,10 +2290,10 @@ fn normalize_double_convex_union_data(
       }
     } else {
       let (first_min_x, first_min_y, first_max_x, first_max_y) = paths_bounds([
-        first,
+        first_path,
       ])
       let (second_min_x, second_min_y, second_max_x, second_max_y) = paths_bounds([
-          second,
+          second_path,
         ],
       )
       if first_min_x != second_min_x {
@@ -2329,6 +2331,7 @@ fn normalize_double_convex_union_data(
       }
     }
   })
+  let contours = measured_contours.map(fn(item) { item.0 })
   exact_contours.sort_by(fn(first, second) {
     let first_area = double_area2(first)
     let second_area = double_area2(second)
@@ -2397,7 +2400,7 @@ fn path_sequence(
 fn merge_convex_pair(
   a : @moonclip.Path64,
   b : @moonclip.Path64,
-) -> @moonclip.Path64? {
+) -> @moonclip.Path64? raise NestError {
   for i in 0..<a.length() {
     let a_start = a[i]
     let a_finish = a[(i + 1) % a.length()]
@@ -2432,7 +2435,8 @@ fn merge_convex_pair(
               break
             }
           }
-          if !convex || exact_area2(merged) != exact_area2(a) + exact_area2(b) {
+          if !convex ||
+            exact_area2(merged) != checked_add(exact_area2(a), exact_area2(b)) {
             return None
           }
           return Some(merged)
@@ -2445,7 +2449,9 @@ fn merge_convex_pair(
 }
 
 ///|
-fn merge_convex_pieces(pieces : @moonclip.Paths64) -> @moonclip.Paths64 {
+fn merge_convex_pieces(
+  pieces : @moonclip.Paths64,
+) -> @moonclip.Paths64 raise NestError {
   let result = pieces
   let mut changed = true
   while changed {
@@ -2571,7 +2577,9 @@ fn double_vertical_decompose_region(
   region : @moonclip.Paths64,
 ) -> DoublePaths raise NestError {
   if !region.is_empty() &&
-    region.all(fn(path) { exact_area2(path) > 0L && is_convex_path(path) }) {
+    region.all(fn(path) raise NestError {
+      exact_area2(path) > 0L && is_convex_path(path)
+    }) {
     return region.map(fn(path) {
       path.map(fn(point) { (point.x.to_double(), point.y.to_double()) })
     })
@@ -2751,7 +2759,9 @@ fn convex_decomposition(
   config : GeometryConfig,
 ) -> @moonclip.Paths64 raise NestError {
   if !region.is_empty() &&
-    region.all(fn(path) { exact_area2(path) > 0L && is_convex_path(path) }) {
+    region.all(fn(path) raise NestError {
+      exact_area2(path) > 0L && is_convex_path(path)
+    }) {
     return region
   }
   if !paths_are_orthogonal(region) {
