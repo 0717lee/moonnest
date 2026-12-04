@@ -16,8 +16,20 @@ jobs:
     continue-on-error: false
     steps:
       - uses: actions/checkout@v4
-      - name: Install MoonBit toolchain
-        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - name: Install official MoonBit toolchain (Unix)
+        if: matrix.os != 'windows-latest'
+        shell: bash
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o /tmp/install-moonbit.sh
+          bash /tmp/install-moonbit.sh '1.0.0-rc1+3c0520448'
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Install official MoonBit toolchain (Windows)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          $env:MOONBIT_INSTALL_VERSION = '1.0.0-rc1+3c0520448'
+          irm https://cli.moonbitlang.com/install/powershell.ps1 | iex
+          Add-Content -Path $env:GITHUB_PATH -Value "$HOME/.moon/bin"
       - name: moon version
         run: moon version --all
       - name: moon update

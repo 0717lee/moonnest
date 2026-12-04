@@ -317,6 +317,9 @@ search.
 
 ## Tests and build
 
+CI pins MoonBit compiler `1.0.0-rc1+3c0520448`. The published package is
+[`0717lee/moonnest@0.3.2`](https://mooncakes.io/docs/0717lee/moonnest).
+
 ```sh
 moon fmt
 moon check --target all --deny-warn

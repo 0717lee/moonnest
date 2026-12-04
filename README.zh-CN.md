@@ -14,9 +14,13 @@ moon run cmd/moonnest -- version
 
 ## 安装
 
+CI 固定 MoonBit 编译器版本为 `1.0.0-rc1+3c0520448`。
+
 ```sh
-moon add 0717lee/moonnest
+moon add 0717lee/moonnest@0.3.2
 ```
+
+Mooncakes：<https://mooncakes.io/docs/0717lee/moonnest>
 
 ## 文档
 

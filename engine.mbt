@@ -2346,7 +2346,7 @@ fn inset_path(
   distance : Int64,
   config : GeometryConfig,
   join : GapJoin,
-) -> @moonclip.Path64 {
+) -> @moonclip.Path64 raise NestError {
   let area = exact_area2(path)
   let delta = if area > 0L { -distance } else { distance }
   match
@@ -2365,7 +2365,7 @@ fn inset_path(
       }
       best
     }
-    Err(_) => []
+    Err(error) => raise JsonError(error.message())
   }
 }
 

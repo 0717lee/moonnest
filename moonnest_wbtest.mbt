@@ -542,6 +542,27 @@ test "offset rounding and area accumulation" {
 }
 
 ///|
+test "sheet inset preserves geometry resource errors" {
+  let config = {
+    ..geometry_config(Some({ digits: Some(3), })),
+    limits: { max_input_paths: 0, max_input_vertices: 100_000, },
+  }
+  let mut failed = false
+  ignore(
+    inset_path(
+      rectangle(0L, 0L, 10_000L, 10_000L),
+      1_000L,
+      config,
+      GapJoin::Miter,
+    ),
+  ) catch {
+    JsonError(message) => failed = message.contains("Resource limit exceeded")
+    PlacementFailed(_) => ()
+  }
+  assert_true(failed)
+}
+
+///|
 test "gap join strategies change clearance geometry deterministically" {
   let config = geometry_config(Some({ digits: Some(3), }))
   let triangle : @moonclip.Path64 = [
