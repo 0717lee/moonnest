@@ -4,6 +4,16 @@
 
 MoonNest 是一个确定性的多边形嵌套排样库和命令行工具，适用于 MoonBit。它会把十进制 JSON 几何数据量化到整数网格，生成旋转和平移候选，并用精确的多边形谓词验证放置结果。
 
+## 安装
+
+在另一个 MoonBit 模块中添加库依赖（要求 `moonc` `1.0.0-rc3` 或更高版本）：
+
+```sh
+moon add 0717lee/moonnest@0.3.3
+```
+
+从源码仓库直接运行时，请在仓库根目录执行下方命令。
+
 ## 运行
 
 ```sh
@@ -239,38 +249,89 @@ moon run cmd/moonnest -- version
 
 ## 库 API
 
+完整可运行示例已收录在 [`examples/library_api`](examples/library_api/)。在仓库根目录执行 `moon run examples/library_api` 即可运行。要在自己的模块中使用，请创建一个包目录并放入以下两个文件：
+
+`moon.pkg`：
+
+```moon.pkg
+import {
+  "0717lee/moonnest",
+}
+
+pkgtype(kind: "executable")
+```
+
+`main.mbt`：
+
 ```moonbit nocheck
 ///|
-let problem = @moonnest.Problem::from_json(input_json, precision={
-  digits: Some(3),
-})
-
-///|
-let result = @moonnest.nest_with_transforms(problem)
-
-///|
-let parallel_result = @moonnest.nest_with_transforms_async(problem)
-
-///|
-let layout_json = result.layout.to_json()
-
-///|
-let svg = result.layout.to_svg()
-
-///|
-let debug_svg = result.to_debug_svg()
-
-///|
-let regions = @moonnest.no_fit_regions(problem)
-
-///|
-let orientations = @moonnest.no_fit_orientations(problem, 0)
-
-///|
-let region = @moonnest.no_fit_region_for(problem, 0, 1, 0, 0)
-
-///|
-let diagnostics = @moonnest.diagnose_geometry(problem)
+async fn main {
+  let input_json : Json = {
+    "sheet": {
+      "contour": [
+        { "x": 0, "y": 0 },
+        { "x": 40, "y": 0 },
+        { "x": 40, "y": 30 },
+        { "x": 0, "y": 30 },
+      ],
+      "holes": [],
+    },
+    "parts": [
+      {
+        "id": "bracket",
+        "quantity": 2,
+        "contours": [
+          [
+            { "x": 0, "y": 0 },
+            { "x": 12, "y": 0 },
+            { "x": 12, "y": 8 },
+            { "x": 0, "y": 8 },
+          ],
+        ],
+        "holes": [],
+      },
+      {
+        "id": "plate",
+        "quantity": 1,
+        "contours": [
+          [
+            { "x": 0, "y": 0 },
+            { "x": 10, "y": 0 },
+            { "x": 10, "y": 6 },
+            { "x": 0, "y": 6 },
+          ],
+        ],
+        "holes": [],
+      },
+    ],
+    "gap": 0.5,
+    "margin": 1,
+    "rotations": { "step_degrees": 90 },
+  }
+  let problem = @moonnest.Problem::from_json(input_json, precision={
+    digits: Some(3),
+  })
+  let result = @moonnest.nest_with_transforms(problem)
+  let parallel_result = @moonnest.nest_with_transforms_async(problem)
+  let layout_json = result.layout.to_json()
+  let svg = result.layout.to_svg()
+  let debug_svg = result.to_debug_svg()
+  let regions = @moonnest.no_fit_regions(problem)
+  let orientations = @moonnest.no_fit_orientations(problem, 0)
+  let region = @moonnest.no_fit_region_for(problem, 0, 1, 0, 0)
+  let diagnostics = @moonnest.diagnose_geometry(problem)
+  let has_region = match region {
+    Some(_) => true
+    None => false
+  }
+  println("placed=\{result.layout.instances.length()}")
+  println("parallel_placed=\{parallel_result.layout.instances.length()}")
+  println("layout_json_chars=\{layout_json.stringify().length()}")
+  println("svg_chars=\{svg.length()} debug_svg_chars=\{debug_svg.length()}")
+  println(
+    "regions=\{regions.length()} orientations=\{orientations.length()} has_region=\{has_region} diagnostics=\{diagnostics.length()}",
+  )
+}
 ```
 
 `PlacementTransform::to_sheet`、`to_output` 和 `to_source` 共用同一个锚点模型。直角变换可以精确往返转换；任意角度变换使用与放置相同的确定性网格取整规则。
@@ -288,12 +349,12 @@ moon build web/demo --target js
 
 ## 示例
 
-`examples/` 包含矩形排样、凹形零件、孔洞套件、多板材库存、固定/预占用布局、间距控制和多策略搜索。
+`examples/` 包含矩形排样、凹形零件、孔洞套件、多板材库存、固定/预占用布局、间距控制、多策略搜索，以及可直接运行的 `examples/library_api` 程序。
 
 ## 测试与构建
 
-CI 固定 MoonBit 编译器版本为 `1.0.0-rc1+3c0520448`。已发布的包为
-[`0717lee/moonnest@0.3.2`](https://mooncakes.io/docs/0717lee/moonnest)。
+CI 固定 MoonBit 编译器版本为 `1.0.0-rc3+59b6157b9`。已发布的包为
+[`0717lee/moonnest@0.3.3`](https://mooncakes.io/docs/0717lee/moonnest)。
 
 ```sh
 moon fmt

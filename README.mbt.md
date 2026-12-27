@@ -7,6 +7,16 @@ MoonBit. It quantizes decimal JSON geometry to an integer grid, generates
 rotation and translation candidates, and verifies placements with exact polygon
 predicates.
 
+## Install
+
+Add the library to another MoonBit module (requires `moonc` `1.0.0-rc3` or newer):
+
+```sh
+moon add 0717lee/moonnest@0.3.3
+```
+
+To run commands from a source checkout, run them from the repository root.
+
 ## Run
 
 ```sh
@@ -258,38 +268,92 @@ source anchors, local anchors, and translation vectors.
 
 ## Library API
 
+The complete runnable example is checked in at
+[`examples/library_api`](examples/library_api/). From the repository root, run
+`moon run examples/library_api`. To use it in your own module, create a package
+directory with these two files:
+
+`moon.pkg`:
+
+```moon.pkg
+import {
+  "0717lee/moonnest",
+}
+
+pkgtype(kind: "executable")
+```
+
+`main.mbt`:
+
 ```moonbit nocheck
 ///|
-let problem = @moonnest.Problem::from_json(input_json, precision={
-  digits: Some(3),
-})
-
-///|
-let result = @moonnest.nest_with_transforms(problem)
-
-///|
-let parallel_result = @moonnest.nest_with_transforms_async(problem)
-
-///|
-let layout_json = result.layout.to_json()
-
-///|
-let svg = result.layout.to_svg()
-
-///|
-let debug_svg = result.to_debug_svg()
-
-///|
-let regions = @moonnest.no_fit_regions(problem)
-
-///|
-let orientations = @moonnest.no_fit_orientations(problem, 0)
-
-///|
-let region = @moonnest.no_fit_region_for(problem, 0, 1, 0, 0)
-
-///|
-let diagnostics = @moonnest.diagnose_geometry(problem)
+async fn main {
+  let input_json : Json = {
+    "sheet": {
+      "contour": [
+        { "x": 0, "y": 0 },
+        { "x": 40, "y": 0 },
+        { "x": 40, "y": 30 },
+        { "x": 0, "y": 30 },
+      ],
+      "holes": [],
+    },
+    "parts": [
+      {
+        "id": "bracket",
+        "quantity": 2,
+        "contours": [
+          [
+            { "x": 0, "y": 0 },
+            { "x": 12, "y": 0 },
+            { "x": 12, "y": 8 },
+            { "x": 0, "y": 8 },
+          ],
+        ],
+        "holes": [],
+      },
+      {
+        "id": "plate",
+        "quantity": 1,
+        "contours": [
+          [
+            { "x": 0, "y": 0 },
+            { "x": 10, "y": 0 },
+            { "x": 10, "y": 6 },
+            { "x": 0, "y": 6 },
+          ],
+        ],
+        "holes": [],
+      },
+    ],
+    "gap": 0.5,
+    "margin": 1,
+    "rotations": { "step_degrees": 90 },
+  }
+  let problem = @moonnest.Problem::from_json(input_json, precision={
+    digits: Some(3),
+  })
+  let result = @moonnest.nest_with_transforms(problem)
+  let parallel_result = @moonnest.nest_with_transforms_async(problem)
+  let layout_json = result.layout.to_json()
+  let svg = result.layout.to_svg()
+  let debug_svg = result.to_debug_svg()
+  let regions = @moonnest.no_fit_regions(problem)
+  let orientations = @moonnest.no_fit_orientations(problem, 0)
+  let region = @moonnest.no_fit_region_for(problem, 0, 1, 0, 0)
+  let diagnostics = @moonnest.diagnose_geometry(problem)
+  let has_region = match region {
+    Some(_) => true
+    None => false
+  }
+  println("placed=\{result.layout.instances.length()}")
+  println("parallel_placed=\{parallel_result.layout.instances.length()}")
+  println("layout_json_chars=\{layout_json.stringify().length()}")
+  println("svg_chars=\{svg.length()} debug_svg_chars=\{debug_svg.length()}")
+  println(
+    "regions=\{regions.length()} orientations=\{orientations.length()} has_region=\{has_region} diagnostics=\{diagnostics.length()}",
+  )
+}
 ```
 
 `PlacementTransform::to_sheet`, `to_output`, and `to_source` share one anchor
@@ -312,13 +376,13 @@ inspect complete NFP regions, and render the resulting layout.
 ## Examples
 
 `examples/` contains rectangle packing, concave parts, hole suites, multi-sheet
-inventory, fixed/preoccupied layouts, spacing controls, and multi-strategy
-search.
+inventory, fixed/preoccupied layouts, spacing controls, multi-strategy search,
+and the runnable `examples/library_api` program.
 
 ## Tests and build
 
-CI pins MoonBit compiler `1.0.0-rc1+3c0520448`. The published package is
-[`0717lee/moonnest@0.3.2`](https://mooncakes.io/docs/0717lee/moonnest).
+CI pins MoonBit compiler `1.0.0-rc3+59b6157b9`. The published package is
+[`0717lee/moonnest@0.3.3`](https://mooncakes.io/docs/0717lee/moonnest).
 
 ```sh
 moon fmt

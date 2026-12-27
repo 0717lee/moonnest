@@ -1030,3 +1030,46 @@ test "double area and union normalization are translation invariant" {
   assert_eq(exact_area2(normalized.contours[0]), 2L)
   assert_eq(normalized.exact_contours.length(), 1)
 }
+
+///|
+test "candidate budget check tracks threshold and zero-disabled budget" {
+  let config = geometry_config(Some({ digits: Some(3), }))
+  let base = test_engine(config, [0])
+  let disabled : Engine = {
+    ..base,
+    budget: { ..base.budget, max_candidates: 0, },
+  }
+  assert_true(!disabled.candidate_budget_exhausted())
+  assert_true(!disabled.stats.budget_exhausted)
+  let limited : Engine = {
+    ..base,
+    budget: { ..base.budget, max_candidates: 10, },
+  }
+  assert_true(!limited.candidate_budget_exhausted())
+  limited.stats.candidates = 9
+  assert_true(!limited.candidate_budget_exhausted())
+  limited.stats.candidates = 10
+  assert_true(limited.candidate_budget_exhausted())
+  assert_true(limited.stats.budget_exhausted)
+}
+
+///|
+test "time budget marks exhaustion only once elapsed deadline is reached" {
+  let config = geometry_config(Some({ digits: Some(3), }))
+  let base = test_engine(config, [0])
+  let disabled : Engine = {
+    ..base,
+    budget: { ..base.budget, max_milliseconds: 0L, },
+  }
+  assert_true(!disabled.time_exhausted())
+  let limited : Engine = {
+    ..base,
+    budget: { ..base.budget, max_milliseconds: 10L, },
+  }
+  assert_true(!limited.time_exhausted())
+  while @bench.monotonic_clock_end(limited.stats.started_at) < 12_000.0 {
+
+  }
+  assert_true(limited.time_exhausted())
+  assert_true(limited.stats.budget_exhausted)
+}

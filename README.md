@@ -17,10 +17,10 @@ moon run cmd/moonnest -- version
 
 ## Install
 
-CI pins MoonBit compiler `1.0.0-rc1+3c0520448`.
+Requires `moonc` `1.0.0-rc3` or newer. CI pins `1.0.0-rc3+59b6157b9`.
 
 ```sh
-moon add 0717lee/moonnest@0.3.2
+moon add 0717lee/moonnest@0.3.3
 ```
 
 Mooncakes: <https://mooncakes.io/docs/0717lee/moonnest>

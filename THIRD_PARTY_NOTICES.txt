@@ -1,4 +1,4 @@
-MoonNest 0.3.2 Third-Party Notices
+MoonNest 0.3.3 Third-Party Notices
 ===================================
 
 MoonClip 0.4.0

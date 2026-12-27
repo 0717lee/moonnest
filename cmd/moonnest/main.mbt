@@ -2,7 +2,7 @@
 async fn main {
   let args = @env.args()
   if args.length() > 1 && args[1] == "version" {
-    println("moonnest 0.3.2")
+    println("moonnest 0.3.3")
     return
   }
   try {

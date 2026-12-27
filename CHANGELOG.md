@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3
+
+- Raised the CI-pinned MoonBit toolchain to `1.0.0-rc3+59b6157b9` and synchronized README toolchain metadata.
+- Added a runnable `examples/library_api` package and made the README library API example self-contained.
+- Added unit tests for NFP chunk partitioning, empty parallel NFP tasks, and time/candidate budget exhaustion checks.
+- Published the `Return errors for area overflow` and `Propagate inset errors` fixes to mooncakes (previously unreleased since 0.3.2).
+
 ## 0.3.2
 
 - Added deterministic `max_candidates` budgets across search, local improvement, and compression.
